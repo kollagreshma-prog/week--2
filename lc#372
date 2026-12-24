@@ -1,0 +1,25 @@
+class Solution {
+    public int superPow(int a, int[] b) {
+        int mod = 1337;
+        int result = 1;
+        a = a % mod;
+        
+        for (int i = 0; i < b.length; i++) {
+            result = (pow(result, 10, mod) * pow(a, b[i], mod)) % mod;
+        }
+        
+        return result;
+    }
+    private int pow(int base, int exp, int mod) {
+        if (exp == 0) {
+            return 1;
+        }
+        long half = pow(base, exp / 2, mod);
+        long halfSquared = (half * half) % mod;
+        
+        if (exp % 2 == 1) {
+            return (int)((halfSquared * base) % mod);
+        }
+        return (int)halfSquared;
+    }
+}
