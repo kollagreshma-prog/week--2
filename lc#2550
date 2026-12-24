@@ -1,0 +1,26 @@
+class Solution {
+    public int monkeyMove(int n) {
+        long mod = 1000000007;
+
+        long total = power(2, n, mod);
+
+        long ans = (total - 2 + mod) % mod;
+
+        return (int) ans;
+    }
+
+    public long power(long a, long b, long mod) {
+        long result = 1;
+
+        while (b > 0) {
+            if (b % 2 == 1) {
+                result = (result * a) % mod;
+            }
+
+            a = (a * a) % mod;
+            b = b / 2;
+        }
+
+        return result;
+    }
+}
